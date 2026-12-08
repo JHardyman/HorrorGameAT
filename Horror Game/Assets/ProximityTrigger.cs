@@ -5,8 +5,12 @@ using UnityEngine.InputSystem.PS5;
 
 public class ProximityTrigger : MonoBehaviour
 {
-    //public UnityEvent onPlayerEnter;
-    //public UnityEvent onPlayerExit;
+    [Header("Distance Settings")]
+    [SerializeField] private float minDistance = 0.5f;
+    [SerializeField] private float maxDistance = 12f;
+    [SerializeField] private float LowestVibrationIntensity = 0.1f;
+    [SerializeField] private float HighestVibrationIntensity = 1f;
+    [SerializeField] private Transform playerTransform;
 
     DualSenseGamepad dualSenseGamepad;
     bool controllerDetected = false;
@@ -35,9 +39,12 @@ public class ProximityTrigger : MonoBehaviour
             }
         }
 
-        if (inRange)
+        if (inRange && playerTransform != null)
         {
-            dualSenseGamepad.SetMotorSpeeds(0.5f, 1f);
+            float distance = Vector3.Distance(transform.position, playerTransform.position);
+            float t = Mathf.InverseLerp(minDistance, maxDistance, distance);
+            float vibrationIntensity = Mathf.Lerp(HighestVibrationIntensity, LowestVibrationIntensity, t);
+            dualSenseGamepad.SetMotorSpeeds(vibrationIntensity, vibrationIntensity);
         }
         else
         {
@@ -51,7 +58,6 @@ public class ProximityTrigger : MonoBehaviour
             Debug.Log("player entered the range");
             dualSenseGamepad.SetVibrationMode(VibrationMode.Compatible);
             inRange = true;
-            //onPlayerEnter.Invoke();
         }
     }
 
@@ -61,7 +67,6 @@ public class ProximityTrigger : MonoBehaviour
         {
             Debug.Log("player exited the range");
             inRange = false;
-            //onPlayerExit.Invoke();
         }
     }
 

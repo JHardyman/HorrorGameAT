@@ -6158,6 +6158,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfdb83858e62b8c43ad8d8f52e11c750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProximityTrigger
+  minDistance: 0.5
+  maxDistance: 12
+  LowestVibrationIntensity: 0.1
+  HighestVibrationIntensity: 1
+  playerTransform: {fileID: 5393215579111688477}
 --- !u!65 &2058308457
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6177,7 +6182,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 50, y: 15, z: 50}
+  m_Size: {x: 70, y: 15, z: 70}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &2058308458
 MeshRenderer:
@@ -6840,6 +6845,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &5393215579111688477 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8997996947095583982, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+  m_PrefabInstance: {fileID: 5393215579111688471}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7288094137546172433
 PrefabInstance:
   m_ObjectHideFlags: 0
