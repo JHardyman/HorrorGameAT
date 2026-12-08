@@ -6163,6 +6163,7 @@ MonoBehaviour:
   LowestVibrationIntensity: 0.1
   HighestVibrationIntensity: 1
   playerTransform: {fileID: 5393215579111688477}
+  objectTransform: {fileID: 194895235}
 --- !u!65 &2058308457
 BoxCollider:
   m_ObjectHideFlags: 0

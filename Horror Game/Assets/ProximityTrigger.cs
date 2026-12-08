@@ -11,6 +11,7 @@ public class ProximityTrigger : MonoBehaviour
     [SerializeField] private float LowestVibrationIntensity = 0.1f;
     [SerializeField] private float HighestVibrationIntensity = 1f;
     [SerializeField] private Transform playerTransform;
+    [SerializeField] private Transform objectTransform;
 
     DualSenseGamepad dualSenseGamepad;
     bool controllerDetected = false;
@@ -41,10 +42,20 @@ public class ProximityTrigger : MonoBehaviour
 
         if (inRange && playerTransform != null)
         {
-            float distance = Vector3.Distance(transform.position, playerTransform.position);
-            float t = Mathf.InverseLerp(minDistance, maxDistance, distance);
-            float vibrationIntensity = Mathf.Lerp(HighestVibrationIntensity, LowestVibrationIntensity, t);
-            dualSenseGamepad.SetMotorSpeeds(vibrationIntensity, vibrationIntensity);
+            Transform origin = objectTransform != null ? objectTransform : transform;
+            float distance = Vector3.Distance(origin.position, playerTransform.position);
+            if (distance <= 3f)
+            {
+                dualSenseGamepad.SetMotorSpeeds(1f, 1f);
+            }
+            else if (distance <= 6f)
+            {
+                dualSenseGamepad.SetMotorSpeeds(0.5f, 0.5f);
+            }
+            else if (distance <= 9f)
+            {
+                dualSenseGamepad.SetMotorSpeeds(0.1f, 0.1f);
+            }
         }
         else
         {
