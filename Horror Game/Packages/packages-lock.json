@@ -83,7 +83,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.inputsystem.ps5": {
-      "version": "file:C:/Users/isabe/OneDrive/Desktop/HorrorGameAT/PS5 packages/com.unity.inputsystem.ps5-1.0.2.tgz",
+      "version": "file:D:/HorrorGameAT/PS5 packages/com.unity.inputsystem.ps5-1.0.2.tgz",
       "depth": 0,
       "source": "local-tarball",
       "dependencies": {
@@ -127,7 +127,7 @@
       }
     },
     "com.unity.render-pipelines.ps5": {
-      "version": "file:C:/Users/isabe/OneDrive/Desktop/HorrorGameAT/PS5 packages/com.unity.render-pipelines.ps5-1.10.2.tgz",
+      "version": "file:D:/HorrorGameAT/PS5 packages/com.unity.render-pipelines.ps5-1.10.2.tgz",
       "depth": 0,
       "source": "local-tarball",
       "dependencies": {}
@@ -174,7 +174,7 @@
       }
     },
     "com.unity.spatializer.ps5": {
-      "version": "file:C:/Users/isabe/OneDrive/Desktop/HorrorGameAT/PS5 packages/com.unity.spatializer.ps5-0.0.22-preview.tgz",
+      "version": "file:D:/HorrorGameAT/PS5 packages/com.unity.spatializer.ps5-0.0.22-preview.tgz",
       "depth": 0,
       "source": "local-tarball",
       "dependencies": {}
