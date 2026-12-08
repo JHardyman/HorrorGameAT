@@ -1433,10 +1433,10 @@ MonoBehaviour:
   arrivalThreshold: 0.75
   navMeshSampleDistance: 2
   maxSampleAttempts: 10
-  minX: -11
+  minX: -12
   maxX: 20.5
-  minZ: -1
-  maxZ: 30.5
+  minZ: -2
+  maxZ: 30
   gizmoHeight: 5
 --- !u!195 &487172367
 NavMeshAgent:
